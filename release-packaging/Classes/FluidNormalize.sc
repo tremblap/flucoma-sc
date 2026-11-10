@@ -1,14 +1,14 @@
 FluidNormalize : FluidModelObject {
 
-	var <>min, <>max;
+	var <>min, <>max, <>axis;
 
-	*new {|server, min = 0, max = 1|
-		^super.new(server,[min,max])
-		.min_(min).max_(max);
+	*new {|server, min = 0, max = 1, axis = 0|
+		^super.new(server,[min,max,axis])
+		.min_(min).max_(max).axis_(axis);
 	}
 
 	prGetParams{
-		^[this.id, this.min,this.max,-1,-1];
+		^[this.id, this.min,this.max,this.axis,-1,-1];
 	}
 
 
